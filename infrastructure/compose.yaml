@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: evinexus
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a development bootstrap password}
+      EVINEXUS_OWNER_PASSWORD: ${EVINEXUS_OWNER_PASSWORD:?Set a separate migration owner password}
+      EVINEXUS_RUNTIME_PASSWORD: ${EVINEXUS_RUNTIME_PASSWORD:?Set a separate API runtime password}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/10-evinexus.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d evinexus -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Set a 64-character hexadecimal Redis password}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        case "$$REDISCLI_AUTH" in *[!0-9a-f]*|"") exit 1 ;; esac
+        test "$${#REDISCLI_AUTH}" -eq 64
+        umask 077
+        printf 'requirepass %s\nappendonly yes\n' "$$REDISCLI_AUTH" > /tmp/evinexus-redis.conf
+        if [ "$$(id -u)" -eq 0 ]; then chown redis:redis /tmp/evinexus-redis.conf; fi
+        exec docker-entrypoint.sh redis-server /tmp/evinexus-redis.conf
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-56379}:6379"
+    volumes:
+      - redis:/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  minio:
+    profiles: ["object-store"]
+    image: ${EVINEXUS_MINIO_IMAGE:-quay.io/minio/minio:RELEASE.2025-10-15T17-29-55Z}
+    command: ["server", "/data"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        test -n "$$MINIO_ROOT_USER" && test "$${#MINIO_ROOT_PASSWORD}" -ge 16
+        exec minio "$$@"
+      - --
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-59000}:9000"
+    volumes:
+      - minio:/data
+volumes:
+  postgres:
+  redis:
+  minio:

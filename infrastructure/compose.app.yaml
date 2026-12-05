@@ -1,0 +1,117 @@
+# Layer on compose.yaml and compose.forensics.yaml. Local and synthetic use only.
+x-runtime: &runtime
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  init: true
+  restart: unless-stopped
+
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  minio:
+    ports: !reset []
+
+  web:
+    image: evinexus-web:local
+    <<: *runtime
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m"]
+    networks: [edge]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  api:
+    <<: *runtime
+    image: evinexus-forensics:local
+    build:
+      context: ../apps/api
+      dockerfile: forensic.Dockerfile
+    entrypoint: ["python", "-m", "evinexus"]
+    env_file: ${EVINEXUS_API_ENV_FILE:?Set an API environment file}
+    environment:
+      EVINEXUS_API_HOST: 0.0.0.0
+      EVINEXUS_TRUSTED_GATEWAY_IP: 172.30.216.2
+      TMPDIR: /app/staging
+    networks: [ingress, default]
+    # Disk-backed staging keeps evidence out of the container writable layer.
+    volumes: [api-staging:/app/staging]
+    mem_limit: 768m
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=5).close()"]
+      interval: 15s
+      timeout: 7s
+      retries: 6
+
+  preservation-worker:
+    <<: *runtime
+    image: evinexus-forensics:local
+    entrypoint: ["python", "-m", "evinexus.preservation_worker", "worker"]
+    env_file: ${EVINEXUS_PRESERVATION_ENV_FILE:?Set a preservation environment file}
+    networks: [default]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m"]
+    mem_limit: 512m
+    cpus: 1.0
+    depends_on:
+      api: {condition: service_healthy}
+
+  preservation-relay:
+    <<: *runtime
+    image: evinexus-forensics:local
+    entrypoint: ["python", "-m", "evinexus.preservation_worker", "relay"]
+    env_file: ${EVINEXUS_PRESERVATION_ENV_FILE:?Set a preservation environment file}
+    networks: [default]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m"]
+    mem_limit: 256m
+    depends_on:
+      api: {condition: service_healthy}
+
+  forensic-worker:
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+  forensic-relay:
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+
+  gateway:
+    <<: *runtime
+    image: nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    user: "10001:10001"
+    ports: ["127.0.0.1:${EVINEXUS_WEB_PORT:-8080}:8080"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m"]
+    networks:
+      edge: {}
+      ingress:
+        ipv4_address: 172.30.216.2
+    depends_on:
+      web: {condition: service_healthy}
+      api: {condition: service_healthy}
+
+networks:
+  edge:
+  ingress:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.216.0/29
+          ip_range: 172.30.216.4/30
+  default:
+    internal: true
+
+volumes:
+  api-staging:

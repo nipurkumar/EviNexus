@@ -1,0 +1,138 @@
+/* Phase 4 reference tokens. All dimensions are CSS pixels via rem at a 16px root. */
+:root {
+  color-scheme: dark;
+
+  --ev-canvas: #090E17;
+  --ev-surface: #111827;
+  --ev-surface-raised: #182235;
+  --ev-surface-hover: #1D2A3E;
+  --ev-surface-selected: #123043;
+  --ev-surface-input: #0D1522;
+  --ev-text: #F1F5F9;
+  --ev-text-secondary: #C3CEDC;
+  --ev-text-muted: #9AAAC0;
+  --ev-divider: #293649;
+  --ev-control-border: #71849D;
+  --ev-focus: #67E8F9;
+  --ev-focus-offset: #090E17;
+  --ev-primary: #06B6D4;
+  --ev-primary-hover: #22D3EE;
+  --ev-primary-active: #089FB9;
+  --ev-on-primary: #08131C;
+  --ev-link: #67E8F9;
+  --ev-link-hover: #A5F3FC;
+  --ev-overlay: rgb(4 8 15 / 78%);
+
+  --ev-success: #10B981;
+  --ev-success-text: #6EE7B7;
+  --ev-success-surface: #102D29;
+  --ev-warning: #F59E0B;
+  --ev-warning-text: #FCD477;
+  --ev-warning-surface: #332615;
+  --ev-error: #EF4444;
+  --ev-error-text: #FDA4A4;
+  --ev-error-surface: #361E28;
+  --ev-error-action: #F87171;
+  --ev-error-action-hover: #FCA5A5;
+  --ev-error-action-active: #F87171;
+  --ev-on-error-action: #210B12;
+  --ev-info: #06B6D4;
+  --ev-info-text: #A5F3FC;
+  --ev-info-surface: #123043;
+  --ev-neutral: #9AAAC0;
+  --ev-neutral-text: #C3CEDC;
+  --ev-neutral-surface: #202C3B;
+
+  --ev-chart-axis: #9AAAC0;
+  --ev-chart-grid: var(--ev-divider);
+  --ev-chart-series-1: #22D3EE;
+  --ev-chart-series-2: #93C5FD;
+  --ev-chart-series-3: #F9A8D4;
+  --ev-chart-series-4: #F8FAFC;
+
+  --ev-font-sans: Geist, Inter, system-ui, sans-serif;
+  --ev-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ev-type-label: .75rem;
+  --ev-type-table: .875rem;
+  --ev-type-body: 1rem;
+  --ev-type-section: 1.25rem;
+  --ev-type-page: 2rem;
+  --ev-type-display: clamp(2rem, 1rem + 4vw, 4rem);
+  --ev-leading-dense: 1.4;
+  --ev-leading-body: 1.5;
+  --ev-leading-heading: 1.15;
+  --ev-weight-regular: 400;
+  --ev-weight-medium: 500;
+  --ev-weight-semibold: 600;
+  --ev-weight-bold: 700;
+
+  --ev-space-1: .25rem;
+  --ev-space-2: .5rem;
+  --ev-space-3: .75rem;
+  --ev-space-4: 1rem;
+  --ev-space-5: 1.25rem;
+  --ev-space-6: 1.5rem;
+  --ev-space-8: 2rem;
+  --ev-space-10: 2.5rem;
+  --ev-space-12: 3rem;
+  --ev-space-16: 4rem;
+  --ev-radius-control: .25rem;
+  --ev-radius-panel: .375rem;
+  --ev-radius-overlay: .5rem;
+  --ev-stroke: 1px;
+  --ev-focus-width: 2px;
+  --ev-focus-gap: 2px;
+  --ev-shadow-float: 0 8px 20px rgb(0 0 0 / 32%);
+  --ev-shadow-modal: 0 16px 40px rgb(0 0 0 / 42%);
+  --ev-icon-sm: 1rem;
+  --ev-icon-md: 1.25rem;
+  --ev-icon-lg: 1.5rem;
+  --ev-icon-stroke: 1.75;
+  --ev-control: 2.75rem;
+  --ev-control-dense: 2rem;
+  --ev-row: 2.75rem;
+  --ev-row-comfortable: 3.25rem;
+  --ev-header: 3.5rem;
+  --ev-sidebar: 14rem;
+  --ev-content-max: 96rem;
+  --ev-marketing-max: 80rem;
+  --ev-gutter: var(--ev-space-4);
+  --ev-gap: var(--ev-space-4);
+  --ev-columns: 4;
+  --ev-layer-sticky: 10;
+  --ev-layer-popover: 20;
+  --ev-layer-modal: 30;
+  --ev-layer-toast: 40;
+
+  --ev-motion-press: 90ms;
+  --ev-motion-out: 120ms;
+  --ev-motion-in: 150ms;
+  --ev-motion-panel: 200ms;
+  --ev-motion-hero: 240ms;
+  --ev-ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ev-gutter: var(--ev-space-6);
+    --ev-columns: 8;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --ev-gutter: var(--ev-space-8);
+    --ev-gap: var(--ev-space-6);
+    --ev-columns: 12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ev-motion-press: 0ms;
+    --ev-motion-out: 0ms;
+    --ev-motion-in: 0ms;
+    --ev-motion-panel: 0ms;
+    --ev-motion-hero: 0ms;
+  }
+}

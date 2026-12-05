@@ -1,0 +1,53 @@
+services:
+  postgres:
+    networks:
+      - default
+      - forensic_control
+  redis:
+    networks:
+      - default
+      - forensic_control
+  minio:
+    networks:
+      - default
+      - forensic_storage
+
+  forensic-worker:
+    image: evinexus-forensics:local
+    build:
+      context: ../apps/api
+      dockerfile: forensic.Dockerfile
+    profiles: ["forensics"]
+    env_file: ${EVINEXUS_FORENSIC_WORKER_ENV_FILE:-.forensic-worker.env}
+    command: ["worker"]
+    networks: [forensic_control, forensic_storage]
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=160m,mode=1777"]
+    mem_limit: 640m
+    pids_limit: 48
+    cpus: 1.0
+    stop_grace_period: 130s
+
+  forensic-relay:
+    image: evinexus-forensics:local
+    profiles: ["forensics"]
+    env_file: ${EVINEXUS_FORENSIC_RELAY_ENV_FILE:-.forensic-relay.env}
+    command: ["relay"]
+    networks: [forensic_control]
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777"]
+    mem_limit: 192m
+    pids_limit: 24
+    cpus: 0.5
+
+networks:
+  forensic_control:
+    internal: true
+  forensic_storage:
+    internal: true

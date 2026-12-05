@@ -1,0 +1,17 @@
+**
+!docs/
+!docs/design-tokens.css
+!apps/
+!apps/web/
+!apps/web/package.json
+!apps/web/package-lock.json
+!apps/web/*.ts
+!apps/web/tsconfig.json
+!apps/web/*.mjs
+!apps/web/src/
+!apps/web/src/**
+**/node_modules
+**/.next
+**/.env
+**/.env.*
+**/test-results

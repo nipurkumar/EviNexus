@@ -1,0 +1,441 @@
+{
+  "provenance": {
+    "classification": "SYNTHETIC",
+    "source": "Recorded local EviNexus examination",
+    "live_processing": false
+  },
+  "investigations": [
+    {
+      "id": "b1064d92-34e0-4b88-aa16-d5fb40a95cb4",
+      "created_at": "2026-12-04T20:45:54.675373Z",
+      "version": 1,
+      "title": "Suspicious Email Investigation",
+      "description": null,
+      "state": "OPEN"
+    },
+    {
+      "id": "b1adbf15-b4d5-4271-b008-98edb1be4a49",
+      "created_at": "2026-12-04T20:45:57.057824Z",
+      "version": 1,
+      "title": "Unauthorized Data Transfer Investigation",
+      "description": null,
+      "state": "OPEN"
+    },
+    {
+      "id": "34252765-f2fa-4e52-9164-aa8332243ce3",
+      "created_at": "2026-12-04T20:45:59.322497Z",
+      "version": 1,
+      "title": "Digital Image Investigation",
+      "description": null,
+      "state": "OPEN"
+    }
+  ],
+  "cases": [
+    {
+      "id": "5c27ec80-2f9d-4a9a-b3f3-55e86fa8d85b",
+      "created_at": "2026-12-04T20:45:54.696871Z",
+      "version": 4,
+      "title": "Synthetic Email Evidence Examination",
+      "description": null,
+      "state": "OPEN",
+      "investigation_id": "b1064d92-34e0-4b88-aa16-d5fb40a95cb4"
+    },
+    {
+      "id": "dfa81946-6a5a-4285-9107-d3aab95a2da5",
+      "created_at": "2026-12-04T20:45:57.075252Z",
+      "version": 4,
+      "title": "Synthetic Network Activity Examination",
+      "description": null,
+      "state": "OPEN",
+      "investigation_id": "b1adbf15-b4d5-4271-b008-98edb1be4a49"
+    },
+    {
+      "id": "4f72ee43-f86c-4b6c-9496-01c957086da7",
+      "created_at": "2026-12-04T20:45:59.337492Z",
+      "version": 4,
+      "title": "Image Metadata and Duplicate Examination",
+      "description": null,
+      "state": "OPEN",
+      "investigation_id": "34252765-f2fa-4e52-9164-aa8332243ce3"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "fdd74002-e137-4293-b380-90e7c4c549fd",
+      "created_at": "2026-12-04T20:45:54.791141Z",
+      "version": 2,
+      "case_id": "5c27ec80-2f9d-4a9a-b3f3-55e86fa8d85b",
+      "label": "suspicious-email.eml",
+      "state": "AVAILABLE",
+      "sha256": "a77bd8003d06ce49eb57a7a5fe8cd8a91dd2c95f43823ce78ef2d4215747cf0d",
+      "size_bytes": 263,
+      "filename": "suspicious-email.eml"
+    },
+    {
+      "id": "8b5f8f40-8508-4ba0-8c8e-924774ea6f91",
+      "created_at": "2026-12-04T20:45:57.162540Z",
+      "version": 2,
+      "case_id": "dfa81946-6a5a-4285-9107-d3aab95a2da5",
+      "label": "network-activity.log",
+      "state": "AVAILABLE",
+      "sha256": "3a3b8148cfe634ddccb1fc9b5315c2782e309b96e0ae1bebc996413f683e4834",
+      "size_bytes": 200,
+      "filename": "network-activity.log"
+    },
+    {
+      "id": "7b5eb516-4f47-4369-a747-4aa350ca4505",
+      "created_at": "2026-12-04T20:45:59.418335Z",
+      "version": 2,
+      "case_id": "4f72ee43-f86c-4b6c-9496-01c957086da7",
+      "label": "synthetic-examination.png",
+      "state": "AVAILABLE",
+      "sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "size_bytes": 355558,
+      "filename": "synthetic-examination.png"
+    },
+    {
+      "id": "81453d02-7fa1-4414-83de-1bd8b4d7aa57",
+      "created_at": "2026-12-04T20:46:03.639778Z",
+      "version": 2,
+      "case_id": "4f72ee43-f86c-4b6c-9496-01c957086da7",
+      "label": "duplicate-examination.png",
+      "state": "AVAILABLE",
+      "sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "size_bytes": 355558,
+      "filename": "duplicate-examination.png"
+    }
+  ],
+  "integrity_checks": [
+    {
+      "id": "5543308f-c5e9-4bdf-a6b3-6842c6aa420b",
+      "created_at": "2026-12-04T20:48:44.005316Z",
+      "evidence_id": "fdd74002-e137-4293-b380-90e7c4c549fd",
+      "finished_at": "2026-12-04T20:48:44.779711Z",
+      "failure_code": null,
+      "state": "COMPLETE",
+      "outcome": "MATCH",
+      "observed_sha256": "a77bd8003d06ce49eb57a7a5fe8cd8a91dd2c95f43823ce78ef2d4215747cf0d",
+      "observed_size_bytes": 263
+    },
+    {
+      "id": "b8ac0a99-b304-4033-851d-60891889f762",
+      "created_at": "2026-12-04T20:48:46.252665Z",
+      "evidence_id": "8b5f8f40-8508-4ba0-8c8e-924774ea6f91",
+      "finished_at": "2026-12-04T20:48:46.620442Z",
+      "failure_code": null,
+      "state": "COMPLETE",
+      "outcome": "MATCH",
+      "observed_sha256": "3a3b8148cfe634ddccb1fc9b5315c2782e309b96e0ae1bebc996413f683e4834",
+      "observed_size_bytes": 200
+    },
+    {
+      "id": "14f48075-8976-4cc4-9241-ad6d89115327",
+      "created_at": "2026-12-04T20:48:48.421483Z",
+      "evidence_id": "7b5eb516-4f47-4369-a747-4aa350ca4505",
+      "finished_at": "2026-12-04T20:48:48.633646Z",
+      "failure_code": null,
+      "state": "COMPLETE",
+      "outcome": "MATCH",
+      "observed_sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "observed_size_bytes": 355558
+    },
+    {
+      "id": "571cbc8a-3656-49ea-825a-4ff1287042de",
+      "created_at": "2026-12-04T20:48:56.736630Z",
+      "evidence_id": "81453d02-7fa1-4414-83de-1bd8b4d7aa57",
+      "finished_at": "2026-12-04T20:48:58.725017Z",
+      "failure_code": null,
+      "state": "COMPLETE",
+      "outcome": "MATCH",
+      "observed_sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "observed_size_bytes": 355558
+    }
+  ],
+  "analysis_jobs": [
+    {
+      "id": "8adc8ba0-3003-48ec-962b-5ef2d5baac6c",
+      "created_at": "2026-12-04T20:48:50.542299Z",
+      "evidence_id": "7b5eb516-4f47-4369-a747-4aa350ca4505",
+      "finished_at": "2026-12-04T20:48:55.079814Z",
+      "failure_code": null,
+      "state": "SUCCEEDED",
+      "profile": "FILE_METADATA_V1",
+      "attempts": 1,
+      "profile_version": "1",
+      "input_sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "config_sha256": "a8a849e2b887b2993a5649ea75d3436da61989f769e77634565b78d872b12b9c"
+    },
+    {
+      "id": "4b91c31e-ce0c-42c7-bfab-c54602966d02",
+      "created_at": "2026-12-04T20:48:58.838030Z",
+      "evidence_id": "81453d02-7fa1-4414-83de-1bd8b4d7aa57",
+      "finished_at": "2026-12-04T20:49:02.476082Z",
+      "failure_code": null,
+      "state": "SUCCEEDED",
+      "profile": "FILE_METADATA_V1",
+      "attempts": 1,
+      "profile_version": "1",
+      "input_sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "config_sha256": "a8a849e2b887b2993a5649ea75d3436da61989f769e77634565b78d872b12b9c"
+    }
+  ],
+  "findings": [
+    {
+      "job_id": "8adc8ba0-3003-48ec-962b-5ef2d5baac6c",
+      "id": "6da9a9b3-759c-41e9-b1ab-c6e4315cc780",
+      "kind": "duplicate",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Observation",
+          "value": "At least one separately acquired item in this case has the same verified SHA-256 and byte size."
+        }
+      ]
+    },
+    {
+      "job_id": "8adc8ba0-3003-48ec-962b-5ef2d5baac6c",
+      "id": "7ac6053e-d513-4301-9adb-14b6ecd5a842",
+      "kind": "image_metadata",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Width",
+          "value": "640"
+        },
+        {
+          "name": "Height",
+          "value": "480"
+        },
+        {
+          "name": "Pixel mode",
+          "value": "RGB"
+        }
+      ]
+    },
+    {
+      "job_id": "8adc8ba0-3003-48ec-962b-5ef2d5baac6c",
+      "id": "cdcf609a-3f1f-4f7c-8d42-b3bff3999c7e",
+      "kind": "mime",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Detected MIME",
+          "value": "image/png"
+        },
+        {
+          "name": "Declared MIME",
+          "value": "Not supplied"
+        },
+        {
+          "name": "Filename extension",
+          "value": ".png"
+        },
+        {
+          "name": "Comparison",
+          "value": "No recorded mismatch"
+        }
+      ]
+    },
+    {
+      "job_id": "8adc8ba0-3003-48ec-962b-5ef2d5baac6c",
+      "id": "b8651c60-4fef-4f67-bac7-6af0e4fda868",
+      "kind": "signature",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Detected format",
+          "value": "PNG"
+        },
+        {
+          "name": "SHA-256",
+          "value": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649"
+        },
+        {
+          "name": "Verified byte size",
+          "value": "355558"
+        }
+      ]
+    },
+    {
+      "job_id": "4b91c31e-ce0c-42c7-bfab-c54602966d02",
+      "id": "28252800-ae22-4b3d-b596-b594333adff9",
+      "kind": "duplicate",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Observation",
+          "value": "At least one separately acquired item in this case has the same verified SHA-256 and byte size."
+        }
+      ]
+    },
+    {
+      "job_id": "4b91c31e-ce0c-42c7-bfab-c54602966d02",
+      "id": "6487ccba-f0ea-4dd7-8ce3-948c52264f00",
+      "kind": "image_metadata",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Width",
+          "value": "640"
+        },
+        {
+          "name": "Height",
+          "value": "480"
+        },
+        {
+          "name": "Pixel mode",
+          "value": "RGB"
+        }
+      ]
+    },
+    {
+      "job_id": "4b91c31e-ce0c-42c7-bfab-c54602966d02",
+      "id": "abc88f40-013d-4904-ae6a-0b06a7cab210",
+      "kind": "mime",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Detected MIME",
+          "value": "image/png"
+        },
+        {
+          "name": "Declared MIME",
+          "value": "Not supplied"
+        },
+        {
+          "name": "Filename extension",
+          "value": ".png"
+        },
+        {
+          "name": "Comparison",
+          "value": "No recorded mismatch"
+        }
+      ]
+    },
+    {
+      "job_id": "4b91c31e-ce0c-42c7-bfab-c54602966d02",
+      "id": "506a3d53-ac2f-4f07-806d-bccfcc346720",
+      "kind": "signature",
+      "schema_version": 1,
+      "fields": [
+        {
+          "name": "Detected format",
+          "value": "PNG"
+        },
+        {
+          "name": "SHA-256",
+          "value": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649"
+        },
+        {
+          "name": "Verified byte size",
+          "value": "355558"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "a1dbc52d-4ac4-4f67-b12b-ea4a145bc79e",
+      "created_at": "2026-12-04T20:48:55.079814Z",
+      "job_id": "8adc8ba0-3003-48ec-962b-5ef2d5baac6c",
+      "sha256": "c2fd25953a23b78cbd7a6465f640ecb7f90ee3d6746b5b04e01e893159b2ae81",
+      "size_bytes": 1654,
+      "media_type": "application/json",
+      "input_sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "tool": "FILE_METADATA_V1",
+      "tool_version": "1"
+    },
+    {
+      "id": "30fbcb6a-7945-4aa9-8aff-a236973e633d",
+      "created_at": "2026-12-04T20:49:02.476082Z",
+      "job_id": "4b91c31e-ce0c-42c7-bfab-c54602966d02",
+      "sha256": "bde7f99acb7b110beb01a5cd0b5e686acb2977531c362046ec688cb01f7da490",
+      "size_bytes": 1654,
+      "media_type": "application/json",
+      "input_sha256": "5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649",
+      "tool": "FILE_METADATA_V1",
+      "tool_version": "1"
+    }
+  ],
+  "reports": [
+    {
+      "id": "704223b4-24b1-48b2-9db5-96119950dbaa",
+      "created_at": "2026-12-04T20:48:46.128866Z",
+      "version": 2,
+      "case_id": "5c27ec80-2f9d-4a9a-b3f3-55e86fa8d85b",
+      "title": "Synthetic Email Evidence Examination - Report",
+      "latest_version": 1
+    },
+    {
+      "id": "b4fc5c28-c2e3-4aae-889e-11b20b102fc0",
+      "created_at": "2026-12-04T20:48:48.337849Z",
+      "version": 2,
+      "case_id": "dfa81946-6a5a-4285-9107-d3aab95a2da5",
+      "title": "Synthetic Network Activity Examination - Report",
+      "latest_version": 1
+    },
+    {
+      "id": "c8de1ec3-4b30-450e-baca-5065f1157e8f",
+      "created_at": "2026-12-04T20:49:03.291836Z",
+      "version": 2,
+      "case_id": "4f72ee43-f86c-4b6c-9496-01c957086da7",
+      "title": "Image Metadata and Duplicate Examination - Report",
+      "latest_version": 1
+    }
+  ],
+  "report_drafts": [
+    {
+      "id": "704223b4-24b1-48b2-9db5-96119950dbaa",
+      "created_at": "2026-12-04T20:48:46.128866Z",
+      "version": 2,
+      "case_id": "5c27ec80-2f9d-4a9a-b3f3-55e86fa8d85b",
+      "title": "Synthetic Email Evidence Examination - Report",
+      "narrative": "Controlled examination of synthetic digital evidence.\n\nsuspicious-email.eml: independent SHA-256 verification returned MATCH. Observed SHA-256: a77bd8003d06ce49eb57a7a5fe8cd8a91dd2c95f43823ce78ef2d4215747cf0d.",
+      "limitations": "Synthetic demonstration only. File-level examination does not establish authorship, attribution or legal admissibility. Email and network logs were integrity-checked, not subjected to specialized protocol analysis."
+    },
+    {
+      "id": "b4fc5c28-c2e3-4aae-889e-11b20b102fc0",
+      "created_at": "2026-12-04T20:48:48.337849Z",
+      "version": 2,
+      "case_id": "dfa81946-6a5a-4285-9107-d3aab95a2da5",
+      "title": "Synthetic Network Activity Examination - Report",
+      "narrative": "Controlled examination of synthetic digital evidence.\n\nnetwork-activity.log: independent SHA-256 verification returned MATCH. Observed SHA-256: 3a3b8148cfe634ddccb1fc9b5315c2782e309b96e0ae1bebc996413f683e4834.",
+      "limitations": "Synthetic demonstration only. File-level examination does not establish authorship, attribution or legal admissibility. Email and network logs were integrity-checked, not subjected to specialized protocol analysis."
+    },
+    {
+      "id": "c8de1ec3-4b30-450e-baca-5065f1157e8f",
+      "created_at": "2026-12-04T20:49:03.291836Z",
+      "version": 2,
+      "case_id": "4f72ee43-f86c-4b6c-9496-01c957086da7",
+      "title": "Image Metadata and Duplicate Examination - Report",
+      "narrative": "Controlled examination of synthetic digital evidence.\n\nsynthetic-examination.png: independent SHA-256 verification returned MATCH. Observed SHA-256: 5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649.\n\nsynthetic-examination.png: FILE_METADATA_V1 completed successfully with 4 findings and 1 derived artifacts.\n\nDerived artifact SHA-256: c2fd25953a23b78cbd7a6465f640ecb7f90ee3d6746b5b04e01e893159b2ae81\n\nduplicate-examination.png: independent SHA-256 verification returned MATCH. Observed SHA-256: 5a800667a0bbedec1671bdd4285a9921812629496589393fa1dd8b64fbfc6649.\n\nduplicate-examination.png: FILE_METADATA_V1 completed successfully with 4 findings and 1 derived artifacts.\n\nDerived artifact SHA-256: bde7f99acb7b110beb01a5cd0b5e686acb2977531c362046ec688cb01f7da490\n\nMatching SHA-256 fingerprints identify byte-identical synthetic evidence files.",
+      "limitations": "Synthetic demonstration only. File-level examination does not establish authorship, attribution or legal admissibility. Email and network logs were integrity-checked, not subjected to specialized protocol analysis."
+    }
+  ],
+  "report_versions": [
+    {
+      "id": "9a14e798-c5f2-442c-baef-f0c36358e14c",
+      "created_at": "2026-12-04T20:48:46.200416Z",
+      "report_id": "704223b4-24b1-48b2-9db5-96119950dbaa",
+      "number": 1,
+      "sha256": "e90b1fc3e2da761cec9253b2363cf559e4d1b07802254c470012af026fa07cb3",
+      "published_at": "2026-12-04T20:48:46.200416Z"
+    },
+    {
+      "id": "a8368aa4-addf-4241-a5b9-dde9a8b32369",
+      "created_at": "2026-12-04T20:48:48.381499Z",
+      "report_id": "b4fc5c28-c2e3-4aae-889e-11b20b102fc0",
+      "number": 1,
+      "sha256": "2a60543cf9fae62f431c24f92b63699e87294a60710148198f3c274dbd308c74",
+      "published_at": "2026-12-04T20:48:48.381499Z"
+    },
+    {
+      "id": "a8620c65-f0bf-4d73-88c2-04784a4fd511",
+      "created_at": "2026-12-04T20:49:03.333910Z",
+      "report_id": "c8de1ec3-4b30-450e-baca-5065f1157e8f",
+      "number": 1,
+      "sha256": "c4978bc268f9a7aed27052919dcd4309505d791f162e7895dd2519bcccfdfdf9",
+      "published_at": "2026-12-04T20:49:03.333910Z"
+    }
+  ]
+}

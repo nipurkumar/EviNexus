@@ -1,0 +1,12 @@
+#!/bin/sh
+# Check the complete proposed tree, including previously force-added paths.
+# Empty input or no matches is valid. Fail closed on Git errors.
+set -eu
+tree=$(git write-tree)
+if git ls-tree -r --name-only "$tree" | git check-ignore --no-index --stdin; then
+  echo "Commit blocked. The paths above are excluded by project policy." >&2
+  exit 1
+else
+  status=$?
+  [ "$status" -eq 1 ] || exit "$status"
+fi
