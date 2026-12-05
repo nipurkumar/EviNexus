@@ -406,7 +406,7 @@ their respective licenses. See the
 **Nipur Kumar**
 
 [GitHub](https://github.com/nipurkumar)
-[LinkedIn](https://linkedin.com/in/nipur-kumar)
+[LinkedIn](https://[linkedin.com/in/nipur-kumar](https://www.linkedin.com/in/nipur-kumar-44621825a)
 [Live Demo](https://evinexus.vercel.app/demo)
 
 ---
